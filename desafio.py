@@ -1,3 +1,8 @@
+from textual.app import App, ComposeResult
+from textual.widgets import Button, Header, Footer, Static
+from textual.containers import Container, Center, CenterMiddle, Vertical, Horizontal
+
+
 def deposito(saldo, valor, extrato):
     if valor > 0:
         saldo += valor
@@ -32,44 +37,58 @@ def exibir_extrato(saldo, extrato):
     print(f"\nSaldo: R$ {saldo:.2f}")
     print("==========================================")
 
-menu = """
-Sisbank - Seu banco digital
----------------------------
+class SisbankApp(App):
+    
+    # Declaração de Constantes
+    CSS_PATH = "sisbank.tcss"
+    LIMITE_SAQUES = 3
 
-Selecione a operação desejada:
-[d] Depositar
-[s] Sacar
-[e] Extrato
-[q] Sair
+    # Declaração de Variáveis
+    saldo = 0
+    limite = 500
+    extrato = ""
+    numero_saques = 0
+    
 
-=> """
+    def compose(self) -> ComposeResult:
+        yield Header()
+        yield Container(
+            Container(
+                Static("Bem Vindo ao Sisbank - Seu banco digital", id="title_label"),
+                id="title"
+            ),
+            Container(
+                Vertical(
+                    Button("Depositar", id="depositar"),
+                    Button("Sacar", id="sacar"),
+                    Button("Extrato", id="extrato"),
+                    Button("Sair", id="sair"),
+                    id="buttons-panel"
+                ),
+                Vertical(
+                    Static("As telas das operações serão exibidas aqui."),
+                    id="operations-screen"
+                )
+            ),
+            id="main-container"
+        )
+        yield Footer()
 
-saldo = 0
-limite = 500
-extrato = ""
-numero_saques = 0
-LIMITE_SAQUES = 3
+    def on_button_pressed(self, event: Button.Pressed) -> None:
+        button_id = event.button.id
+        if button_id == "depositar":
+            pass
 
-while True:
+        elif button_id == "sacar":
+            pass
 
-    opcao = input(menu).lower()
-    if opcao == "d":
-        print("Depósito")
-        valor = float(input("Informe o valor do depósito: "))
-        saldo, extrato = deposito(saldo, valor, extrato)
+        elif button_id == "extrato":
+            pass
 
-    elif opcao == "s":
-        print("Saque")
-        valor = float(input("Informe o valor do saque: "))
-        saldo, extrato, numero_saques = saque(saldo, valor, extrato, numero_saques)
-        
+        elif button_id == "sair":
+            self.exit()
 
-    elif opcao == "e":
-        print("Extrato")
-        exibir_extrato(saldo, extrato)
 
-    elif opcao == "q":
-        break
-
-    else:
-        print("Operação inválida, por favor selecione novamente a operação desejada.")
+if __name__ == "__main__":
+    app = SisbankApp()
+    app.run()

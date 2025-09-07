@@ -1,0 +1,36 @@
+#buttons-panel {
+    align: center middle;
+    background: lightgray;
+    border: round white;
+    color: white;
+    dock: left;
+    height: 100%;
+    text-style: bold;
+    width: 20%;
+}
+
+#operations-screen {
+    align: center middle;
+    background: gray;
+    border: round white;
+    color: white;
+    height: 100%;
+    text-style: bold;
+    width: 100%;
+}
+
+#title {
+    align: center middle;
+    background: dodgerblue;
+    dock: top;
+    height: 3;
+    width: 100%;
+}
+
+#title_label {
+    border: round white;
+    content-align: center middle;
+    color: white;
+    text-style: bold;
+    width: 100%;
+}
