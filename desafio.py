@@ -1,6 +1,6 @@
 from textual.app import App, ComposeResult
-from textual.widgets import Button, Header, Footer, Static
-from textual.containers import Container, Center, CenterMiddle, Vertical, Horizontal
+from textual.widgets import Button, Header, Footer, Static, Input
+from textual.containers import Container, Vertical, HorizontalGroup
 
 
 def deposito(saldo, valor, extrato):
@@ -37,19 +37,40 @@ def exibir_extrato(saldo, extrato):
     print(f"\nSaldo: R$ {saldo:.2f}")
     print("==========================================")
 
+class PainelInicial(Vertical):
+
+    def compose(self) -> ComposeResult:
+        yield Static("<- Pressione um botão para iniciar", id="operations-label")
+
+class PainelDeposito(Vertical):
+
+    def compose(self) -> ComposeResult:
+        yield Static("Depósito")
+        yield Input("Digite o valor do depósito: ")
+        yield Button("Confirmar", id="confirmar_deposito")
+
+class PainelSaque(HorizontalGroup):
+
+    def compose(self) -> ComposeResult:
+        yield Static("Tela de Saque - Em construção")
+
+class PainelExtrato(HorizontalGroup):
+
+    def compose(self) -> ComposeResult:
+        yield Static("Tela de Extrato - Em construção")
+
+class PainelOperacoes(Vertical):
+    
+    def compose(self) -> ComposeResult:
+        yield Button("Depositar", id="depositar")
+        yield Button("Sacar", id="sacar")
+        yield Button("Extrato", id="extrato")
+        yield Button("Sair", id="sair")
+
 class SisbankApp(App):
-    
-    # Declaração de Constantes
+
     CSS_PATH = "sisbank.tcss"
-    LIMITE_SAQUES = 3
-
-    # Declaração de Variáveis
-    saldo = 0
-    limite = 500
-    extrato = ""
-    numero_saques = 0
     
-
     def compose(self) -> ComposeResult:
         yield Header()
         yield Container(
@@ -58,17 +79,8 @@ class SisbankApp(App):
                 id="title"
             ),
             Container(
-                Vertical(
-                    Button("Depositar", id="depositar"),
-                    Button("Sacar", id="sacar"),
-                    Button("Extrato", id="extrato"),
-                    Button("Sair", id="sair"),
-                    id="buttons-panel"
-                ),
-                Vertical(
-                    Static("As telas das operações serão exibidas aqui."),
-                    id="operations-screen"
-                )
+                PainelOperacoes(id="buttons-panel"),
+                PainelInicial(id="main-screen")
             ),
             id="main-container"
         )
@@ -77,17 +89,31 @@ class SisbankApp(App):
     def on_button_pressed(self, event: Button.Pressed) -> None:
         button_id = event.button.id
         if button_id == "depositar":
-            pass
+            tela_deposito = PainelDeposito()
+            self.query_one("#main-screen").remove_children()
+            self.query_one("#main-screen").mount(tela_deposito)
 
         elif button_id == "sacar":
-            pass
+            tela_saque = PainelSaque()
+            self.query_one("#main-screen").remove_children()
+            self.query_one("#main-screen").mount(tela_saque)
+
 
         elif button_id == "extrato":
-            pass
+            tela_extrato = PainelExtrato()
+            self.query_one("#main-screen").remove_children()
+            self.query_one("#main-screen").mount(tela_extrato)
 
         elif button_id == "sair":
             self.exit()
 
+LIMITE_SAQUES = 3
+
+# Declaração de Variáveis
+saldo = 0
+limite = 500
+extrato = ""
+numero_saques = 0
 
 if __name__ == "__main__":
     app = SisbankApp()

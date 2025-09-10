@@ -9,7 +9,7 @@
     width: 20%;
 }
 
-#operations-screen {
+#main-screen {
     align: center middle;
     background: gray;
     border: round white;
