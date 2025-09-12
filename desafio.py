@@ -1,6 +1,6 @@
 from textual.app import App, ComposeResult
 from textual.widgets import Button, Header, Footer, Static, Input
-from textual.containers import Container, Vertical, HorizontalGroup
+from textual.containers import Container, Vertical, HorizontalGroup, Grid
 
 
 def deposito(saldo, valor, extrato):
@@ -42,12 +42,12 @@ class PainelInicial(Vertical):
     def compose(self) -> ComposeResult:
         yield Static("<- Pressione um botão para iniciar", id="operations-label")
 
-class PainelDeposito(Vertical):
+class PainelDeposito(Grid):
 
     def compose(self) -> ComposeResult:
-        yield Static("Depósito")
-        yield Input("Digite o valor do depósito: ")
-        yield Button("Confirmar", id="confirmar_deposito")
+        yield Static("Depósito", id="deposit-title")
+        yield Input("Digite o valor do depósito: ", id="deposit-input")
+        yield Button("Confirmar", id="deposit_button")
 
 class PainelSaque(HorizontalGroup):
 
@@ -89,9 +89,19 @@ class SisbankApp(App):
     def on_button_pressed(self, event: Button.Pressed) -> None:
         button_id = event.button.id
         if button_id == "depositar":
-            tela_deposito = PainelDeposito()
+            tela_deposito = PainelDeposito(id="deposit-panel")
             self.query_one("#main-screen").remove_children()
             self.query_one("#main-screen").mount(tela_deposito)
+        
+        elif button_id == "confirmar_deposito":
+            input_valor = self.query_one(Input)
+            try:
+                valor = float(input_valor.value)
+                global saldo, extrato
+                saldo, extrato = deposito(saldo, valor, extrato)
+                input_valor.value = ""
+            except ValueError:
+                print("Erro: Valor inválido. Por favor, insira um número.")
 
         elif button_id == "sacar":
             tela_saque = PainelSaque()

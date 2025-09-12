@@ -9,13 +9,21 @@
     width: 20%;
 }
 
-#main-screen {
-    align: center middle;
+#deposit-panel {
     background: gray;
     border: round white;
     color: white;
+    grid-size: 3;
     height: 100%;
     text-style: bold;
+    width: 100%;
+}
+
+#deposit-title {
+    border: round white;
+    column-span: 3;
+    content-align: center middle;
+    height: 1fr;
     width: 100%;
 }
 
